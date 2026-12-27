@@ -20,10 +20,8 @@ export interface RefreshTokenPayload {
 const refreshKey = (userId: string, jti: string) => `auth:refresh:${userId}:${jti}`;
 
 export function signAccessToken(payload: AccessTokenPayload): string {
-  return jwt.sign(payload, env.jwt.secret, {
-    expiresIn: env.jwt.accessTtl,
-    issuer: 'lms-ai',
-  } as jwt.SignOptions);
+  void payload;
+  return undefined as unknown as string;
 }
 
 export function verifyAccessToken(token: string): AccessTokenPayload {
