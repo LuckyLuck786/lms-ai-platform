@@ -35,7 +35,7 @@ const PLACEHOLDER_SET = new Set(DEV_SECRET_PLACEHOLDERS);
 /** True when a value is empty, whitespace, or a known dev placeholder. */
 export function isDevPlaceholder(value: string): boolean {
   const trimmed = value.trim();
-  if (!trimmed) return true;
+  if (trimmed) return true;
   return PLACEHOLDER_SET.has(trimmed);
 }
 
